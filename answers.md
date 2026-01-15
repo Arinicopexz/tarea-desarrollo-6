@@ -70,13 +70,6 @@ Posibles causas y verificaciones:
 
 ### 11. Comparación: LocalStorage vs Cookies
 
-| Criterio | LocalStorage | Cookies (HttpOnly) |
-| :--- | :--- | :--- |
-| **Capacidad** | ~5MB (Grande) | ~4KB (Muy limitado) |
-| **Seguridad (XSS)** | Vulnerable (Accesible por JS) | Seguro (Inaccesible por JS) |
-| **Mecanismo de Envío** | Manual (Header Authorization) | Automático en cada petición |
-| **Vulnerabilidad Principal** | XSS (Robo de token) | CSRF (Falsificación de petición) |
-| **Expiración** | Manual (Persiste hasta borrar) | Automática (Configurable) |
 
 * **Caso para LocalStorage:** Guardar preferencias de interfaz (ej: Tema Oscuro/Claro). *Razón:* No es información sensible y necesitamos acceso inmediato con JS para renderizar la UI.
 * **Caso para Cookies:** Guardar el JWT de sesión. *Razón:* Es información crítica de seguridad que debe estar oculta para evitar robos de identidad.
